@@ -4,6 +4,34 @@ import { PrismaService } from 'src/prisma/prisma.service';
 
 @Injectable()
 export class OrderRepository {
+  async getOrdersByCustomerId(customerId: any) {
+    try {
+      const result = await this.prismaService.orders.findMany({
+        where: {
+          customer_id: customerId,
+        },
+        include: {
+          order_detail: {
+            include: {
+              product: {
+                select: {
+                  name: true,
+                  products_images: {
+                    select: {
+                      images: true,
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      });
+      return result;
+    } catch (error) {
+      return null;
+    }
+  }
   constructor(private readonly prismaService: PrismaService) {}
   async createOrder(createOrderDto: CreateOrderDto, customer_id: number) {
     try {
@@ -16,9 +44,6 @@ export class OrderRepository {
           order_detail: {
             createMany: {
               data: createOrderDto.orderDetails,
-              // price: createOrderDto.orderDetails.price,
-              // quantity: createOrderDto.orderDetails.quantity,
-              // product_id: createOrderDto.orderDetails.product_id,
             },
           },
         },
@@ -26,8 +51,6 @@ export class OrderRepository {
 
       return result;
     } catch (error) {
-      console.log('Lỗi: ', error);
-      throw new Error('Error creating order');
       return null;
     }
   }

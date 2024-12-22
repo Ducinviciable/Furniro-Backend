@@ -58,6 +58,7 @@ model address {
   province   String
   zipcode    String
   email      String
+  street     String @default("")
 
   // relationship with customer
   customer    customers @relation(fields: [customer_id], references: [id], onDelete: Cascade)
@@ -68,7 +69,7 @@ model address {
 enum Type_Payment {
   CREDIT_CARD
   PAYPAL
-  CASH
+  COD
   BANK_TRANSFER
 }
 
@@ -77,6 +78,7 @@ model orders {
   order_day      DateTime     @default(now())
   payment_method Type_Payment
   subtotal       Float
+  status         OrderStatus  @default(DELIVERED)
   created_at     DateTime     @default(now())
   updated_at     DateTime     @updatedAt
   deleted_at     DateTime?
@@ -89,6 +91,13 @@ model orders {
   order_detail order_details[]
   address      address?        @relation(fields: [addressId], references: [id])
   addressId    Int?
+}
+
+enum OrderStatus {
+  PENDING
+  PROCESSING
+  SHIPPED
+  DELIVERED
 }
 
 model order_details {

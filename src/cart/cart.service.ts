@@ -86,7 +86,7 @@ export class CartService {
     }
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} cart`;
+  async clearCart(id: number) {
+    return await this.cartRepository.clearCartItems(id);
   }
 }

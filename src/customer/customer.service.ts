@@ -6,6 +6,9 @@ import { CreateAddressDto } from './dto/create-address.dto';
 
 @Injectable()
 export class CustomerService {
+  async findAddressById(id: number) {
+    return await this.customerRepository.findAddressById(id);
+  }
   constructor(private readonly customerRepository: CustomerRepository) {}
   async create(customer: CreateCustomerDto) {
     return await this.customerRepository.createCustomer(customer);

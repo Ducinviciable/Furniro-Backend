@@ -8,5 +8,6 @@ const providers = [CartService, PrismaService, CartRepository];
 @Module({
   controllers: [CartController],
   providers: providers,
+  exports: [CartService],
 })
 export class CartModule {}

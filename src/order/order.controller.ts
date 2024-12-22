@@ -1,4 +1,4 @@
-import { Controller, Post, Body, HttpStatus } from '@nestjs/common';
+import { Controller, Post, Body, HttpStatus, Get } from '@nestjs/common';
 import { OrderService } from './order.service';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
@@ -34,6 +34,25 @@ export class OrderController {
         null,
         HttpStatus.BAD_REQUEST,
         'Fail to add order',
+      );
+    }
+  }
+  @Get()
+  @ApiBearerAuth('JWT-auth')
+  async getOrdersByCustomerId(@GetCurrentUser() data: any) {
+    const customerId = data.sub;
+    const result = await this.orderService.getOrdersByCustomerId(customerId);
+    if (result) {
+      return ApiResponse.buildCollectionApiResponse(
+        result,
+        HttpStatus.OK,
+        'Order fetched successfully',
+      );
+    } else {
+      return ApiResponse.buildCollectionApiResponse(
+        null,
+        HttpStatus.BAD_REQUEST,
+        'Fail to fetch order',
       );
     }
   }

@@ -11,6 +11,10 @@ import e from 'express';
 
 @Injectable()
 export class AuthService {
+  async getUserById(customerId: any) {
+    const user = await this.customerService.findOneCustomer(customerId);
+    return user;
+  }
   constructor(
     private readonly authRepository: AuthRepository,
     private readonly customerService: CustomerService,

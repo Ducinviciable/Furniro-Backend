@@ -43,6 +43,9 @@ export class AuthRepository {
         where: {
           email: params.email,
         },
+        include: {
+          customers: true,
+        },
       });
       return result;
     } catch (error) {

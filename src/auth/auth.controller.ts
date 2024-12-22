@@ -52,10 +52,12 @@ export class AuthController {
   @Get('check-token')
   @ApiBearerAuth('JWT-auth')
   async checkToken(@GetCurrentUser() data: any) {
+    const customerId = data.sub;
+    const customer = await this.authService.getUserById(customerId);
     return {
       status: 200,
       message: 'Success',
-      data,
+      customer,
     };
   }
 }

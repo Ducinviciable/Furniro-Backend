@@ -86,6 +86,7 @@ export class CustomerController {
   //xóa customer
   @ApiOperation({ summary: 'Delete customer' })
   @Delete(':id')
+  @ApiBearerAuth('JWT-auth')
   async deleteCustomer(@Param('id') id: string) {
     const result = await this.customerService.delete(+id);
     if (result) {
@@ -105,6 +106,7 @@ export class CustomerController {
 
   // tìm địa chỉ của 1 khách hàng
   @ApiOperation({ summary: 'Get customer address' })
+  @Public()
   @Get('address/:id')
   async findAddressByCustomerId(@Param('id') id: string) {
     const result = await this.customerService.findAllAddressByCustomerId(+id);
@@ -144,6 +146,22 @@ export class CustomerController {
     return this.customerService.remove(+id);
   }
 
-  @Get('address/:id')
-  findAllAddressByCustomerId(@Param('id') id: string) {}
+  @Get('address/find/:id')
+  @ApiBearerAuth('JWT-auth')
+  async indAddressById(@Param('id') id: string) {
+    const result = await this.customerService.findAddressById(+id);
+    try {
+      return ApiResponse.buildApiResponse(
+        result,
+        HttpStatus.OK,
+        'Customer address fetched successfully',
+      );
+    } catch (error) {
+      return ApiResponse.buildApiResponse(
+        null,
+        HttpStatus.BAD_REQUEST,
+        'Fail to fetch customer address',
+      );
+    }
+  }
 }

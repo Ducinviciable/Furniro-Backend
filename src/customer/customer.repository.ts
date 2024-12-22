@@ -5,6 +5,18 @@ import { CreateAddressDto } from './dto/create-address.dto';
 
 @Injectable()
 export class CustomerRepository {
+  async findAddressById(id: number) {
+    try {
+      const result = await this.prismaService.address.findUnique({
+        where: {
+          id: id,
+        },
+      });
+      return result;
+    } catch (error) {
+      return null;
+    }
+  }
   constructor(private readonly prismaService: PrismaService) {}
   async findOneCustomer(id: number) {
     try {
@@ -12,8 +24,16 @@ export class CustomerRepository {
         where: {
           id: id,
         },
+        include: {
+          account: { select: { email: true } },
+        },
       });
-      return result;
+      const user = {
+        ...result,
+        email: result.account.email,
+      };
+      delete user.account;
+      return user;
     } catch (error) {
       return null;
     }
