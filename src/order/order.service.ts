@@ -2,9 +2,19 @@ import { Injectable } from '@nestjs/common';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { OrderRepository } from './order.repository';
 import { CartService } from 'src/cart/cart.service';
+import { UpdateOrderStatusDto } from './dto/update-order-status.dto';
 
 @Injectable()
 export class OrderService {
+  async getStats() {
+    return await this.orderRepository.getStats();
+  }
+  async updateOrderStatus(params: UpdateOrderStatusDto) {
+    return await this.orderRepository.updateOrderStatus(params);
+  }
+  async getAllOrders() {
+    return await this.orderRepository.getAllOrders();
+  }
   async getOrdersByCustomerId(customerId: any) {
     return await this.orderRepository.getOrdersByCustomerId(customerId);
   }

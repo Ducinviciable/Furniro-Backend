@@ -78,7 +78,7 @@ model orders {
   order_day      DateTime     @default(now())
   payment_method Type_Payment
   subtotal       Float
-  status         OrderStatus  @default(DELIVERED)
+  status         OrderStatus  @default(PENDING)
   created_at     DateTime     @default(now())
   updated_at     DateTime     @updatedAt
   deleted_at     DateTime?
@@ -98,6 +98,7 @@ enum OrderStatus {
   PROCESSING
   SHIPPED
   DELIVERED
+  CANCELLED
 }
 
 model order_details {
