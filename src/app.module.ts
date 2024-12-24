@@ -10,7 +10,7 @@ import { AtGuard } from './auth/guards';
 import { ProductModule } from './product/product.module';
 import { CartModule } from './cart/cart.module';
 import { OrderModule } from './order/order.module';
-
+import { ConfigModule } from '@nestjs/config';
 const providers = [
   AppService,
   AppRepository,
@@ -18,6 +18,9 @@ const providers = [
 ];
 @Module({
   imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
     PrismaModule,
     CustomerModule,
     AuthModule,

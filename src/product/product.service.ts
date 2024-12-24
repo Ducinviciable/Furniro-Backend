@@ -6,6 +6,9 @@ import { UpdateProductDto } from './dto/update-product.dto';
 
 @Injectable()
 export class ProductService {
+  async searchProduct(keyword: string) {
+    return await this.productRepository.searchProduct(keyword);
+  }
   async deleteProduct(id: number) {
     return await this.productRepository.deleteProduct(id);
   }

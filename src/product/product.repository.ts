@@ -7,6 +7,30 @@ import { Prisma } from '@prisma/client';
 
 @Injectable()
 export class ProductRepository {
+  async searchProduct(keyword: string) {
+    const result = await this.prismaService.products.findMany({
+      where: {
+        name: {
+          contains: keyword,
+          mode: 'insensitive',
+        },
+      },
+      include: {
+        products_images: true,
+        products_prices: true,
+      },
+    });
+    const products = result.map((item: any) => {
+      item.imageUrl = item.products_images?.images[0] ?? '';
+      item.products_images = item.products_images?.images[0] ?? '';
+      item.price = item.products_prices.price;
+      item.sale_percent = item.products_prices.sale_percent;
+      delete item.products_prices;
+      delete item.products_images;
+      return item;
+    });
+    return products;
+  }
   async deleteProduct(id: number) {
     const result = await this.prismaService.products.delete({
       where: { id },

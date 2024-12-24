@@ -227,4 +227,24 @@ export class ProductController {
       );
     }
   }
+
+  @Get('/search/:keyword')
+  @Public()
+  async searchProduct(@Param('keyword') keyword: string) {
+    const result = await this.productService.searchProduct(keyword);
+    try {
+      return ApiResponse.buildCollectionApiResponse(
+        result,
+        HttpStatus.OK,
+        'Product fetched successfully',
+      );
+    } catch (error) {
+      console.error('Error fetching product:', error);
+      return ApiResponse.buildCollectionApiResponse(
+        null,
+        HttpStatus.BAD_REQUEST,
+        'Fail to fetch product',
+      );
+    }
+  }
 }
