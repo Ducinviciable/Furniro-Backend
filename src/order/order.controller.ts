@@ -6,6 +6,7 @@ import {
   Get,
   Patch,
   Param,
+  Delete,
 } from '@nestjs/common';
 import { OrderService } from './order.service';
 import { CreateOrderDto } from './dto/create-order.dto';
@@ -111,16 +112,35 @@ export class OrderController {
   async getStats() {
     const result = await this.orderService.getStats();
     if (result) {
-      return ApiResponse.buildCollectionApiResponse(
+      return ApiResponse.buildApiResponse(
         result,
         HttpStatus.OK,
         'Stats fetched successfully',
       );
     } else {
-      return ApiResponse.buildCollectionApiResponse(
+      return ApiResponse.buildApiResponse(
         null,
         HttpStatus.BAD_REQUEST,
         'Fail to fetch stats',
+      );
+    }
+  }
+
+  @Delete(':id')
+  @ApiBearerAuth('JWT-auth')
+  async deleteOrder(@Param('id') id: string) {
+    const result = await this.orderService.deleteOrder(+id);
+    if (result) {
+      return ApiResponse.buildApiResponse(
+        result,
+        HttpStatus.OK,
+        'Order deleted successfully',
+      );
+    } else {
+      return ApiResponse.buildApiResponse(
+        null,
+        HttpStatus.BAD_REQUEST,
+        'Fail to delete order',
       );
     }
   }

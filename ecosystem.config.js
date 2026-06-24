@@ -2,7 +2,7 @@ module.exports = {
     apps: [
         {
             name: "FNR-BE",
-            script: "yarn",
+            script: "pnpm",
             args: "start"
         }
 

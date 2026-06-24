@@ -129,4 +129,28 @@ export class OrderRepository {
       return null;
     }
   }
+
+  async deleteOrder(id: number) {
+    try {
+      const result = await this.prismaService.$transaction(async (tx) => {
+        // 1. Delete associated order_details first
+        await tx.order_details.deleteMany({
+          where: {
+            order_id: id,
+          },
+        });
+
+        // 2. Delete the order record
+        return await tx.orders.delete({
+          where: {
+            id: id,
+          },
+        });
+      });
+      return result;
+    } catch (error) {
+      console.error('Error deleting order:', error);
+      return null;
+    }
+  }
 }

@@ -6,6 +6,7 @@ import { CreateAddressDto } from './dto/create-address.dto';
 @Injectable()
 export class CustomerRepository {
   async findAddressById(id: number) {
+    if (!id || isNaN(id)) return null;
     try {
       const result = await this.prismaService.address.findUnique({
         where: {

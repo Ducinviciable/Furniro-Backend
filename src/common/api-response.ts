@@ -18,7 +18,7 @@ export class ApiResponse {
     return {
       status,
       message,
-      total: data.length,
+      total: data?.length || 0,
       data,
       nameList: nameList || [],
     };

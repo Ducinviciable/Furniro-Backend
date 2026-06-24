@@ -56,25 +56,47 @@ export class ProductRepository {
               updateProductDto.products_details.long_description,
             sort_description:
               updateProductDto.products_details.sort_description,
-            dimensions: {
-              update: {
-                data: {
-                  depth: updateProductDto.products_details.dimensions.depth,
-                  height: updateProductDto.products_details.dimensions.height,
-                  weight: updateProductDto.products_details.dimensions.weight,
-                  width: updateProductDto.products_details.dimensions.width,
+            ...(updateProductDto.products_details.dimensions && {
+              dimensions: {
+                update: {
+                  depth: Number(
+                    updateProductDto.products_details.dimensions.depth,
+                  ),
+                  height: Number(
+                    updateProductDto.products_details.dimensions.height,
+                  ),
+                  weight: Number(
+                    updateProductDto.products_details.dimensions.weight,
+                  ),
+                  width: Number(
+                    updateProductDto.products_details.dimensions.width,
+                  ),
                 },
               },
-            },
-            warranty: {
-              update: updateProductDto.products_details.warranty,
-            },
-            general: {
-              update: {
-                where: {
-                  id: updateProductDto.products_details.general.id,
+            }),
+            ...(updateProductDto.products_details.warranty && {
+              warranty: {
+                update: {
+                  warranty_summary:
+                    updateProductDto.products_details.warranty.warranty_summary,
+                  warranty_service_type:
+                    updateProductDto.products_details.warranty
+                      .warranty_service_type,
+                  covered_in_warranty:
+                    updateProductDto.products_details.warranty
+                      .covered_in_warranty,
+                  not_covered_in_warranty:
+                    updateProductDto.products_details.warranty
+                      .not_covered_in_warranty,
+                  domestic_warranty:
+                    updateProductDto.products_details.warranty
+                      .domestic_warranty,
                 },
-                data: {
+              },
+            }),
+            ...(updateProductDto.products_details.general && {
+              general: {
+                update: {
                   model_number:
                     updateProductDto.products_details.general.model_number,
                   sales_package:
@@ -91,7 +113,7 @@ export class ProductRepository {
                     updateProductDto.products_details.general.configuration,
                 },
               },
-            },
+            }),
           },
         },
         products_images: {

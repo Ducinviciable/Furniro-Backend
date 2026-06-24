@@ -32,4 +32,8 @@ export class OrderService {
     }
     return result;
   }
+
+  async deleteOrder(id: number) {
+    return await this.orderRepository.deleteOrder(id);
+  }
 }
